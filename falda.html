@@ -31,6 +31,7 @@ html, body { overflow-x: hidden; }
 .opener { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 100px clamp(20px,6vw,80px) 60px; max-width: 760px; margin: 0 auto; position: relative; }
 .opener-date { font-family: var(--serif); font-style: italic; font-size: clamp(15px,2vw,18px); color: var(--ink-2); margin-bottom: 14px; }
 .opener-title { font-family: var(--serif); font-size: clamp(30px,6vw,48px); line-height: 1.18; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 28px; }
+.opener-lead { font-family: var(--sans); font-size: 16.5px; line-height: 1.65; color: var(--ink-2); max-width: 56ch; margin-bottom: 30px; }
 .opener-q { font-size: 18px; color: var(--ink); margin-bottom: 24px; font-weight: 500; }
 .opener-choice { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .opener-choice button { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--ink); background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; min-height: 44px; cursor: pointer; transition: border-color .15s, background .15s; }
@@ -164,6 +165,7 @@ html, body { overflow-x: hidden; }
 <section class="opener" id="apertura">
 <p class="opener-date">Sabato 11 gennaio 2014.</p>
 <h1 class="opener-title">A Solofra le scuole furono chiuse.<br>L'acqua scorreva dai rubinetti,<br>ma non si poteva bere.</h1>
+<p class="opener-lead">Questa pagina racconta, in breve, la storia dell'acqua sotto Solofra e Montoro: cosa successe quel giorno, cosa è successo da allora, e a che punto siamo oggi. È pensata per chi questa storia non la conosce bene, o ne ha sentito parlare senza capirla fino in fondo. Bastano pochi minuti: trovi una cronologia, un quiz per metterti alla prova, e le fonti di ogni numero.</p>
 <p class="opener-q">Te lo ricordi?</p>
 <div class="opener-choice" role="group" aria-label="Rispondi">
 <button type="button" data-choice="si">Sì, me lo ricordo</button>
