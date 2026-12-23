@@ -92,6 +92,11 @@ html, body { overflow-x: hidden; }
 .quiz-next:hover { opacity: .88; }
 
 /* ---------- semaforo ---------- */
+.proposte-list { list-style: none; margin: 14px 0 16px; }
+.proposte-list li { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); padding: 10px 0 10px 22px; border-bottom: 1px solid var(--border); position: relative; }
+.proposte-list li:last-child { border-bottom: none; }
+.proposte-list li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.proposte-list li strong { color: var(--ink); }
 .semaforo-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--paper); margin-top: 6px; }
 .semaforo-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--ink); }
 .semaforo-row:last-child { border-bottom: none; }
@@ -336,7 +341,13 @@ html, body { overflow-x: hidden; }
 <button class="q-opt" type="button" data-correct="true">Si comincia a progettare</button>
 </div>
 <div class="q-explain" aria-live="polite">
-<p><strong>Si comincia a progettare.</strong> Le indagini sulla falda sono state approvate nel febbraio 2025. Il 18 dicembre 2026 la Regione ha annunciato il passaggio dal monitoraggio alla progettazione. Le strade allo studio sono tre: distruggere il solvente sotto terra, fermarlo con una barriera di pozzi, pompare l'acqua e pulirla.</p>
+<p><strong>Si comincia a progettare.</strong> Le indagini sulla falda sono state approvate nel febbraio 2025. Il 18 dicembre 2026 la Regione ha annunciato il passaggio dal monitoraggio alla progettazione, con tre tecniche allo studio:</p>
+<ul class="proposte-list">
+<li><strong>Trattare il solvente dove si trova.</strong> Si inietta nel sottosuolo una sostanza che lo degrada, senza scavare né spostare la falda.</li>
+<li><strong>Una barriera di pozzi.</strong> Una fila di pozzi intercetta l'acqua contaminata e ne rallenta o ferma il movimento, così non si allarga oltre.</li>
+<li><strong>Pompare e pulire.</strong> L'acqua viene portata in superficie, filtrata, e poi rimessa nel terreno.</li>
+</ul>
+<p>Quale tecnica verrà scelta, e quando, non è ancora stato deciso: è il confronto in corso in questi mesi.</p>
 
 <div class="semaforo-wrap" aria-label="Stato di avanzamento della bonifica, quattro indicatori">
 <div class="semaforo-row"><span>Mappa digitale dei pozzi</span><span class="sf-status sf-ok">Presentata ai Comuni</span></div>
