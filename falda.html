@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La falda — Come sta Solofra</title>
-<meta name="description" content="11 gennaio 2014. Te lo ricordi? Scendi a vedere cosa è successo, e a che punto siamo.">
+<meta name="description" content="11 gennaio 2014. Te lo ricordi? Scopri cosa è successo, e a che punto siamo.">
 <meta property="og:title" content="Il giorno in cui a Solofra l'acqua non si poteva bere">
-<meta property="og:description" content="11 gennaio 2014. Te lo ricordi? Scendi a vedere cosa è successo, e a che punto siamo.">
+<meta property="og:description" content="11 gennaio 2014. Te lo ricordi? Scopri cosa è successo, e a che punto siamo.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rafdepprj.github.io/comestasolofra/falda.html">
 <meta property="og:image" content="https://rafdepprj.github.io/comestasolofra/og-falda.png">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Il giorno in cui a Solofra l'acqua non si poteva bere">
-<meta name="twitter:description" content="11 gennaio 2014. Te lo ricordi? Scendi a vedere cosa è successo, e a che punto siamo.">
+<meta name="twitter:description" content="11 gennaio 2014. Te lo ricordi? Scopri cosa è successo, e a che punto siamo.">
 <meta name="twitter:image" content="https://rafdepprj.github.io/comestasolofra/og-falda.png">
 <link rel="canonical" href="https://rafdepprj.github.io/comestasolofra/falda.html">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -27,24 +27,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { overflow-x: hidden; }
 
-/* ---------- sfondo a tutta pagina, cambia con la profondità ---------- */
-#depthBg { position: fixed; inset: 0; z-index: -1; transition: background 1.1s ease; background: var(--bg-sky); }
-#depthBg[data-scene="earth"] { background: var(--bg-earth); }
-#depthBg[data-scene="rock"]  { background: var(--bg-rock); }
-#depthBg[data-scene="water"] { background: var(--bg-water); }
-:root {
-  --bg-sky:   linear-gradient(180deg,#cfd8e3 0%,#e7edf1 55%,#f7f5f2 100%);
-  --bg-earth: linear-gradient(180deg,#8a6a4c 0%,#6b4e36 55%,#4a3324 100%);
-  --bg-rock:  linear-gradient(180deg,#5a5650 0%,#433f3a 55%,#2b2926 100%);
-  --bg-water: linear-gradient(180deg,#0d1b2a 0%,#081421 55%,#03070c 100%);
-}
-@media (prefers-reduced-motion: reduce) { #depthBg { transition: none; } }
-
-/* ---------- indicatore di profondità, fisso e discreto ---------- */
-#depthGauge { position: fixed; right: 14px; top: 76px; z-index: 50; background: rgba(33,37,41,0.78); color: #fff; font-family: var(--sans); font-size: 12px; letter-spacing: 0.03em; padding: 6px 11px; border-radius: 20px; pointer-events: none; transition: opacity .2s; }
-#depthGauge .lbl { opacity: .7; margin-right: 4px; }
-@media (max-width: 680px) { #depthGauge { top: auto; bottom: 16px; right: 12px; } }
-
 /* ---------- apertura a tutto schermo ---------- */
 .opener { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 100px clamp(20px,6vw,80px) 60px; max-width: 760px; margin: 0 auto; position: relative; }
 .opener-date { font-family: var(--serif); font-style: italic; font-size: clamp(15px,2vw,18px); color: var(--ink-2); margin-bottom: 14px; }
@@ -55,16 +37,15 @@ html, body { overflow-x: hidden; }
 .opener-choice button:hover, .opener-choice button:focus-visible { border-color: var(--accent); background: var(--paper-2); }
 .opener-choice button.chosen { border-color: var(--accent); background: var(--paper-2); font-weight: 700; }
 .opener-followup { font-family: var(--serif); font-size: 17px; font-style: italic; color: var(--ink-2); margin-bottom: 18px; }
-.opener-caveat { background: var(--paper); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 30px; }
+.opener-caveat { background: var(--paper-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 30px; }
 .opener-caveat strong { color: var(--ink); }
 .opener-go { align-self: flex-start; font-family: var(--sans); font-size: 14px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
 .opener-go:hover { color: var(--accent); border-color: var(--accent); }
-.opener-svg-wrap { margin-top: 30px; max-width: 220px; opacity: .85; }
 
-/* ---------- card di contenuto sopra lo sfondo che cambia ---------- */
-.q-block { max-width: 760px; margin: 0 auto; padding: clamp(50px,8vw,90px) clamp(20px,6vw,80px); }
-.q-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: clamp(22px,4vw,36px); box-shadow: 0 10px 34px rgba(0,0,0,0.12); }
-.q-depth { font-family: var(--serif); font-size: 14px; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 10px; }
+/* ---------- card di contenuto ---------- */
+.q-block { max-width: 760px; margin: 0 auto; padding: clamp(40px,6vw,64px) clamp(20px,6vw,80px); }
+.q-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: clamp(22px,4vw,36px); }
+.q-depth { font-family: var(--serif); font-size: 13px; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 10px; text-transform: uppercase; }
 .q-title { font-family: var(--serif); font-size: clamp(22px,3.4vw,30px); line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 22px; }
 .q-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 .q-opt { font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--border); border-radius: 9px; padding: 12px 18px; min-height: 44px; cursor: pointer; transition: border-color .15s, background .15s; }
@@ -76,7 +57,6 @@ html, body { overflow-x: hidden; }
 .q-explain { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); }
 .q-explain strong { color: var(--ink); }
 .q-explain--collapsed { display: none; }
-.q-hint { font-size: 12.5px; color: var(--ink-3); margin-top: -8px; margin-bottom: 14px; }
 
 /* ---------- strumento: il cucchiaio e la piscina ---------- */
 .tool-wrap { margin-top: 10px; }
@@ -98,11 +78,17 @@ html, body { overflow-x: hidden; }
 .meter-real { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink-3); left: 85%; }
 .meter-real .meter-real-lbl { position: absolute; bottom: -34px; right: 0; font-size: 10px; color: var(--ink-3); white-space: nowrap; text-align: right; line-height: 1.3; }
 .meter-val { position: relative; z-index: 2; display: flex; align-items: center; height: 100%; padding: 0 12px; font-family: var(--serif); font-size: 16px; color: var(--ink); }
-.tool-closing { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink); margin-top: 44px; padding-top: 8px; }
+.tool-closing { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink); margin-top: 28px; }
 
-/* ---------- narrativa senza domanda (-200 m) ---------- */
+/* ---------- testo narrativo ---------- */
 .narr-text { font-size: 15.5px; line-height: 1.7; color: var(--ink-2); margin-bottom: 14px; }
 .narr-text strong { color: var(--ink); }
+
+/* ---------- quiz a step ---------- */
+.quiz-step--hidden { display: none; }
+.quiz-step + .quiz-step { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--border); }
+.quiz-next { display: inline-block; margin-top: 24px; font-family: var(--sans); font-size: 14.5px; font-weight: 500; color: #fff; background: var(--accent); text-decoration: none; padding: 12px 20px; border-radius: 9px; min-height: 44px; line-height: 20px; }
+.quiz-next:hover { opacity: .88; }
 
 /* ---------- semaforo ---------- */
 .semaforo-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--paper); margin-top: 6px; }
@@ -137,7 +123,7 @@ html, body { overflow-x: hidden; }
 .btn-share { font-family: var(--sans); font-size: 15px; font-weight: 500; color: #fff; background: var(--accent); border: none; border-radius: 9px; padding: 13px 22px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-block; }
 .btn-share:hover { opacity: .88; }
 
-/* ---------- fonti / metodo (fondo pagina, fuori dalla sequenza di discesa) ---------- */
+/* ---------- fonti / metodo ---------- */
 .end-wrap { max-width: 760px; margin: 0 auto; padding: clamp(40px,6vw,64px) clamp(20px,6vw,80px); background: var(--paper); position: relative; }
 .end-block { padding-bottom: clamp(36px,5vw,52px); margin-bottom: clamp(36px,5vw,52px); border-bottom: 1px solid var(--border); }
 .end-block:last-child { border-bottom: none; margin-bottom: 0; }
@@ -154,7 +140,7 @@ html, body { overflow-x: hidden; }
 .fonti li a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- cronologia ---------- */
-.timeline { position: relative; padding-left: 26px; margin-top: 6px; }
+.timeline { position: relative; padding-left: 26px; margin: 18px 0; }
 .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
 .timeline-item { position: relative; padding-bottom: 20px; }
 .timeline-item:last-child { padding-bottom: 0; }
@@ -172,13 +158,10 @@ html, body { overflow-x: hidden; }
 <div class="disclaimer-inner"><strong>Nota:</strong> questa pagina racconta una vicenda del 2014 che continua ancora oggi, a partire da fonti pubbliche citate in fondo alla pagina (Legambiente, ASL/ARPAC, stampa locale, atti regionali). È stata costruita con il supporto di strumenti di intelligenza artificiale. Errori o imprecisioni sono possibili: segnalazioni e correzioni sono benvenute.</div>
 </div>
 
-<div id="depthBg" data-scene="sky" aria-hidden="true"></div>
-<div id="depthGauge" aria-hidden="true"><span class="lbl">Profondità</span><span id="depthGaugeVal">0 m</span></div>
-
 <header class="mn-header" id="mnHeader"></header>
 
 <!-- APERTURA -->
-<section class="opener" id="apertura" data-depth="0" data-scene="sky">
+<section class="opener" id="apertura">
 <p class="opener-date">Sabato 11 gennaio 2014.</p>
 <h1 class="opener-title">A Solofra le scuole sono chiuse.<br>L'acqua scorre dai rubinetti,<br>ma non si può bere.</h1>
 <p class="opener-q">Te lo ricordi?</p>
@@ -186,186 +169,20 @@ html, body { overflow-x: hidden; }
 <button type="button" data-choice="si">Sì, me lo ricordo</button>
 <button type="button" data-choice="no">No, non lo sapevo</button>
 </div>
-<p class="opener-followup" data-for="si" hidden>Allora sai com'è cominciata. Scendiamo a vedere dov'è finita.</p>
-<p class="opener-followup" data-for="no" hidden>Non sei il solo. Scendiamo a vedere cos'è successo.</p>
-<noscript><p class="opener-followup">Scendiamo a vedere cos'è successo, e dov'è finita.</p></noscript>
-<div class="opener-caveat"><strong>Questa è una storia del 2014 che continua sotto terra.</strong> Non dice che oggi l'acqua di casa tua sia contaminata.</div>
-<a class="opener-go" href="#q0">↓ Comincia a scendere</a>
+<p class="opener-followup" data-for="si" hidden>Allora sai com'è cominciata. Guarda qui sotto dov'è finita.</p>
+<p class="opener-followup" data-for="no" hidden>Non sei il solo. Guarda qui sotto cos'è successo.</p>
+<noscript><p class="opener-followup">Guarda qui sotto cos'è successo, e dov'è finita.</p></noscript>
+<div class="opener-caveat"><strong>Questa è una storia del 2014 che continua ancora oggi.</strong> Non dice che oggi l'acqua di casa tua sia contaminata.</div>
+<a class="opener-go" href="#timeline">↓ Scopri cosa è successo</a>
 </section>
 
-<!-- 0 m — DOMANDA 1 -->
-<section class="q-block" id="q0" data-depth="0" data-scene="sky">
+<!-- TIMELINE: COS'È SUCCESSO -->
+<section class="q-block" id="timeline">
 <div class="q-card">
-<p class="q-depth">0 m</p>
-<h2 class="q-title">Perché quel giorno le scuole erano chiuse?</h2>
-<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q1">
-<button class="q-opt" type="button">Neve</button>
-<button class="q-opt" type="button" data-correct="true">Acqua</button>
-<button class="q-opt" type="button">Terremoto</button>
-</div>
-<div class="q-explain" aria-live="polite">
-<p><strong>Acqua.</strong> I controlli alla fontana dei Quattro Leoni avevano trovato un solvente oltre il limite: 34 microgrammi per litro, contro un massimo di 10. Il Comune vietò di bere l'acqua in tutto il paese. Il divieto fu revocato il 14 gennaio.</p>
-</div>
-</div>
-</section>
+<p class="q-depth">La storia</p>
+<h2 class="q-title">Cos'è successo, periodo per periodo.</h2>
+<p class="narr-text">Sotto Solofra e Montoro c'è una falda, l'acqua che scorre sotto terra: i due Comuni la condividono, perché l'acqua non conosce i confini amministrativi.</p>
 
-<!-- -50 m — DOMANDA 2 + STRUMENTO -->
-<section class="q-block" id="q50" data-depth="-50" data-scene="earth">
-<div class="q-card">
-<p class="q-depth">-50 m</p>
-<h2 class="q-title">Quanto solvente basta per portare una piscina olimpionica al limite di legge?</h2>
-<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q2">
-<button class="q-opt" type="button" data-correct="true">Un cucchiaio</button>
-<button class="q-opt" type="button">Un secchio</button>
-<button class="q-opt" type="button">Una cisterna</button>
-</div>
-<div class="q-explain" aria-live="polite">
-<p><strong>Un cucchiaio.</strong> Si chiama tetracloroetilene, o PCE. Serve a sgrassare pelli e metalli e a lavare a secco. L'agenzia internazionale per la ricerca sul cancro lo classifica come probabile cancerogeno (gruppo 2A).</p>
-</div>
-
-<div class="tool-wrap">
-<p class="tool-intro">Provalo tu stesso: versa un cucchiaio di PCE in una piscina olimpionica (50 × 25 × 2 metri, 2.500.000 litri) e guarda cosa succede al misuratore.</p>
-
-<div class="pool-svg-wrap">
-<svg viewBox="0 0 400 160" role="img" aria-label="Disegno schematico di una piscina vista di taglio, con l'acqua che si colora via via che si versano cucchiai di solvente">
-<rect x="0" y="0" width="400" height="160" fill="none"/>
-<rect x="20" y="30" width="360" height="110" rx="4" fill="#dce7ee" stroke="#9aa7ae" stroke-width="2"/>
-<rect id="poolDye" class="pool-dye" x="22" y="32" width="356" height="106" rx="3" fill="#c9915a" opacity="0"/>
-<line x1="20" y1="30" x2="380" y2="30" stroke="#6b7a82" stroke-width="2"/>
-<text x="200" y="22" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#495057">superficie dell'acqua</text>
-<path d="M60 55 c6 10 -6 10 0 20 c6 10 -6 10 0 20" fill="none" stroke="#6b7a82" stroke-width="2" opacity=".5"/>
-<text x="20" y="152" font-family="DM Sans, sans-serif" font-size="10" fill="#868e96">50 × 25 × 2 m — 2.500.000 litri</text>
-</svg>
-</div>
-<p style="font-size:11.5px;color:var(--ink-3);margin-top:-8px;margin-bottom:14px;">Disegno non in scala. Posizioni e direzione dell'acqua non sono reali.</p>
-
-<div class="tool-actions">
-<button class="btn-pour" type="button" id="btnPour">Versa un cucchiaio</button>
-<button class="btn-reset" type="button" id="btnResetPool">Ricomincia</button>
-</div>
-
-<div class="tool-meter">
-<p id="poolCountLbl">0 cucchiai versati</p>
-<div class="meter-track">
-<div class="meter-fill" id="meterFill"></div>
-<div class="meter-limit"><span class="meter-limit-lbl">limite: 10</span></div>
-<div class="meter-real"><span class="meter-real-lbl">Quattro Leoni<br>8/1/2014: 34</span></div>
-<div class="meter-val" id="meterVal" aria-live="polite">0 µg/l</div>
-</div>
-</div>
-</div>
-
-<p class="tool-closing">Un cucchiaio in una piscina olimpionica. Per questo pulire una falda è così difficile.</p>
-</div>
-</section>
-
-<!-- -120 m — DOMANDA 3 -->
-<section class="q-block" id="q120" data-depth="-120" data-scene="rock">
-<div class="q-card">
-<p class="q-depth">-120 m</p>
-<h2 class="q-title">Se la falda è inquinata, lo è anche il rubinetto?</h2>
-<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q3">
-<button class="q-opt" type="button">Sì, sempre</button>
-<button class="q-opt" type="button">No, mai</button>
-<button class="q-opt" type="button" data-correct="true">Dipende</button>
-</div>
-<div class="q-explain" aria-live="polite">
-<p><strong>Dipende.</strong> Dipende da quali pozzi alimentano la rete, dai filtri e dai controlli. La falda è il serbatoio sotto terra. Il rubinetto è l'ultimo passaggio.</p>
-</div>
-</div>
-</section>
-
-<!-- -200 m — LA FALDA + DOMANDA 4 -->
-<section class="q-block" id="q200" data-depth="-200" data-scene="water">
-<div class="q-card">
-<p class="q-depth">-200 m</p>
-<h2 class="q-title">La falda.</h2>
-<p class="narr-text">Qui sotto c'è l'acqua che Solofra e Montoro condividono. L'acqua non conosce i confini dei Comuni.</p>
-<p class="narr-text">Nel giugno 2026 la Regione ha indicato il punto più critico nell'area industriale tra i due paesi.</p>
-<p class="narr-text"><strong>Chi ha causato il danno?</strong> Le responsabilità non risultano accertate.</p>
-
-<h2 class="q-title" style="margin-top:36px;">Dopo il 2014 è successo ancora?</h2>
-<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q4">
-<button class="q-opt" type="button">No</button>
-<button class="q-opt" type="button" data-correct="true">Sì, a Montoro nel 2024</button>
-<button class="q-opt" type="button">Sì, a Solofra nel 2020</button>
-</div>
-<div class="q-explain" aria-live="polite">
-<p><strong>Sì, a Montoro nel 2024.</strong> Il 16 dicembre 2024 a Montoro fu vietato l'uso dell'acqua per il consumo umano in tutto il territorio comunale. Il divieto fu revocato pochi giorni dopo.</p>
-</div>
-</div>
-</section>
-
-<!-- SI RISALE — DOMANDA 5 + SEMAFORO -->
-<section class="q-block" id="q5" data-depth="-50" data-scene="earth">
-<div class="q-card">
-<p class="q-depth">Si risale</p>
-<h2 class="q-title">A che punto è la bonifica?</h2>
-<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q5">
-<button class="q-opt" type="button">Finita</button>
-<button class="q-opt" type="button">Lavori in corso</button>
-<button class="q-opt" type="button" data-correct="true">Si comincia a progettare</button>
-</div>
-<div class="q-explain" aria-live="polite">
-<p><strong>Si comincia a progettare.</strong> Le indagini sulla falda sono state approvate nel febbraio 2025. Il 18 dicembre 2026 la Regione ha annunciato il passaggio dal monitoraggio alla progettazione. Le strade allo studio sono tre: distruggere il solvente sotto terra, fermarlo con una barriera di pozzi, pompare l'acqua e pulirla.</p>
-
-<div class="semaforo-wrap" aria-label="Stato di avanzamento della bonifica, quattro indicatori">
-<div class="semaforo-row"><span>Mappa digitale dei pozzi</span><span class="sf-status sf-ok">Presentata ai Comuni</span></div>
-<div class="semaforo-row"><span>Confronto tra le soluzioni</span><span class="sf-status sf-amb">Annunciato</span></div>
-<div class="semaforo-row"><span>Progetto di bonifica</span><span class="sf-status sf-no">Non c'è ancora</span></div>
-<div class="semaforo-row"><span>Costi, fondi e date</span><span class="sf-status sf-void">Non indicati nelle fonti</span></div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- SUPERFICIE — E LA MIA ACQUA OGGI + TELEGRAM -->
-<section class="q-block" id="oggi" data-depth="0" data-scene="sky">
-<div class="q-card">
-<p class="q-depth">Superficie</p>
-<h2 class="q-title">E la mia acqua, oggi?</h2>
-<p class="narr-text">Solofra Servizi pubblica le analisi dell'acqua distribuita. Sono qui: <a class="inline" href="https://www.solofraservizi.it/la-tua-acqua/" target="_blank" rel="noopener">solofraservizi.it/la-tua-acqua</a>.</p>
-
-<div class="cta-box">
-<h3>Vuoi sapere quando escono le nuove analisi?</h3>
-<p>Il canale Telegram "Come sta Solofra" pubblica tutti gli aggiornamenti delle analisi dell'acqua e li spiega in poche righe. È gratuito.</p>
-<a class="btn-telegram" href="https://t.me/comestasolofra" target="_blank" rel="noopener">Ricevi gli aggiornamenti su Telegram →</a>
-<p class="cta-small">Le analisi sono di Solofra Servizi. Il canale le rende leggibili, non è un canale ufficiale.</p>
-</div>
-</div>
-</section>
-
-<!-- TRE DOMANDE SENZA RISPOSTA -->
-<section class="q-block" id="domande-aperte" data-depth="0" data-scene="sky">
-<div class="q-card">
-<p class="q-depth">Senza risposta</p>
-<h2 class="q-title">Tre domande ancora senza risposta.</h2>
-<ul class="open-q-list">
-<li>Da dove arriva oggi l'acqua di Solofra?</li>
-<li>I pozzi chiusi potranno tornare in uso, e con quali filtri?</li>
-<li>Quando parte la bonifica, e con quali soldi?</li>
-</ul>
-</div>
-</section>
-
-<!-- FINALE -->
-<section class="q-block" id="finale" data-depth="0" data-scene="sky">
-<div class="q-card final-wrap">
-<p class="final-score" aria-live="polite">Ne sapevi <span class="n" id="finalScoreN">—</span> su 5.</p>
-<p class="final-sub">Mandala a qualcuno che nel 2014 era a Solofra. O a qualcuno che è nato dopo.</p>
-<div class="final-actions">
-<a class="btn-share" id="btnShare" href="https://wa.me/?text=Sabato%2011%20gennaio%202014%20a%20Solofra%20l%27acqua%20non%20si%20poteva%20bere.%20Te%20lo%20ricordi%3F" target="_blank" rel="noopener">Condividi →</a>
-</div>
-<p class="cta-small">Le prossime analisi dell'acqua arrivano su Telegram: <a class="inline" href="https://t.me/comestasolofra" target="_blank" rel="noopener">t.me/comestasolofra</a>.</p>
-</div>
-</section>
-
-<!-- CRONOLOGIA -->
-<div class="end-wrap">
-<div class="end-block">
-<p class="end-num">Cronologia</p>
-<h2 class="end-title">Cos'è successo, periodo per periodo.</h2>
-<p class="narr-text">Gli stessi fatti di questa pagina, in ordine di tempo.</p>
 <div class="timeline">
 <div class="timeline-item">
 <p class="timeline-date">8 gennaio 2014</p>
@@ -408,8 +225,173 @@ html, body { overflow-x: hidden; }
 <p class="timeline-text">La Regione annuncia il passaggio dal monitoraggio alla progettazione: tre tecniche allo studio.</p>
 </div>
 </div>
+
+<p class="narr-text"><strong>Chi ha causato il danno?</strong> Le responsabilità non risultano accertate.</p>
+<a class="opener-go" href="#quiz">Mettiti alla prova, 5 domande →</a>
+</div>
+</section>
+
+<!-- QUIZ A STEP -->
+<section class="q-block" id="quiz">
+<div class="q-card quiz-card">
+
+<div class="quiz-step" id="qs1">
+<p class="q-depth">Domanda 1 di 5</p>
+<h2 class="q-title">Perché quel giorno le scuole erano chiuse?</h2>
+<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q1">
+<button class="q-opt" type="button">Neve</button>
+<button class="q-opt" type="button" data-correct="true">Acqua</button>
+<button class="q-opt" type="button">Terremoto</button>
+</div>
+<div class="q-explain" aria-live="polite">
+<p><strong>Acqua.</strong> I controlli alla fontana dei Quattro Leoni avevano trovato un solvente oltre il limite: 34 microgrammi per litro, contro un massimo di 10. Il Comune vietò di bere l'acqua in tutto il paese. Il divieto fu revocato il 14 gennaio.</p>
+</div>
+<a class="quiz-next" href="#qs2">Prossima domanda →</a>
 </div>
 
+<div class="quiz-step" id="qs2">
+<p class="q-depth">Domanda 2 di 5</p>
+<h2 class="q-title">Quanto solvente basta per portare una piscina olimpionica al limite di legge?</h2>
+<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q2">
+<button class="q-opt" type="button" data-correct="true">Un cucchiaio</button>
+<button class="q-opt" type="button">Un secchio</button>
+<button class="q-opt" type="button">Una cisterna</button>
+</div>
+<div class="q-explain" aria-live="polite">
+<p><strong>Un cucchiaio.</strong> Si chiama tetracloroetilene, o PCE. Serve a sgrassare pelli e metalli e a lavare a secco. L'agenzia internazionale per la ricerca sul cancro lo classifica come probabile cancerogeno (gruppo 2A).</p>
+</div>
+
+<div class="tool-wrap">
+<p class="tool-intro">Provalo tu stesso: versa un cucchiaio di PCE in una piscina olimpionica (50 × 25 × 2 metri, 2.500.000 litri) e guarda cosa succede al misuratore.</p>
+
+<div class="pool-svg-wrap">
+<svg viewBox="0 0 400 160" role="img" aria-label="Disegno schematico di una piscina vista di taglio, con l'acqua che si colora via via che si versano cucchiai di solvente">
+<rect x="0" y="0" width="400" height="160" fill="none"/>
+<rect x="20" y="30" width="360" height="110" rx="4" fill="#dce7ee" stroke="#9aa7ae" stroke-width="2"/>
+<rect id="poolDye" class="pool-dye" x="22" y="32" width="356" height="106" rx="3" fill="#c9915a" opacity="0"/>
+<line x1="20" y1="30" x2="380" y2="30" stroke="#6b7a82" stroke-width="2"/>
+<text x="200" y="22" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#495057">superficie dell'acqua</text>
+<path d="M60 55 c6 10 -6 10 0 20 c6 10 -6 10 0 20" fill="none" stroke="#6b7a82" stroke-width="2" opacity=".5"/>
+<text x="20" y="152" font-family="DM Sans, sans-serif" font-size="10" fill="#868e96">50 × 25 × 2 m — 2.500.000 litri</text>
+</svg>
+</div>
+<p style="font-size:11.5px;color:var(--ink-3);margin-top:-8px;margin-bottom:14px;">Disegno non in scala. Posizioni e direzione dell'acqua non sono reali.</p>
+
+<div class="tool-actions">
+<button class="btn-pour" type="button" id="btnPour">Versa un cucchiaio</button>
+<button class="btn-reset" type="button" id="btnResetPool">Ricomincia</button>
+</div>
+
+<div class="tool-meter">
+<p id="poolCountLbl">0 cucchiai versati</p>
+<div class="meter-track">
+<div class="meter-fill" id="meterFill"></div>
+<div class="meter-limit"><span class="meter-limit-lbl">limite: 10</span></div>
+<div class="meter-real"><span class="meter-real-lbl">Quattro Leoni<br>8/1/2014: 34</span></div>
+<div class="meter-val" id="meterVal" aria-live="polite">0 µg/l</div>
+</div>
+</div>
+
+<p class="tool-closing">Un cucchiaio in una piscina olimpionica. Per questo pulire una falda è così difficile.</p>
+</div>
+<a class="quiz-next" href="#qs3">Prossima domanda →</a>
+</div>
+
+<div class="quiz-step" id="qs3">
+<p class="q-depth">Domanda 3 di 5</p>
+<h2 class="q-title">Se la falda è inquinata, lo è anche il rubinetto?</h2>
+<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q3">
+<button class="q-opt" type="button">Sì, sempre</button>
+<button class="q-opt" type="button">No, mai</button>
+<button class="q-opt" type="button" data-correct="true">Dipende</button>
+</div>
+<div class="q-explain" aria-live="polite">
+<p><strong>Dipende.</strong> Dipende da quali pozzi alimentano la rete, dai filtri e dai controlli. La falda è il serbatoio sotto terra. Il rubinetto è l'ultimo passaggio.</p>
+</div>
+<a class="quiz-next" href="#qs4">Prossima domanda →</a>
+</div>
+
+<div class="quiz-step" id="qs4">
+<p class="q-depth">Domanda 4 di 5</p>
+<h2 class="q-title">Dopo il 2014 è successo ancora?</h2>
+<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q4">
+<button class="q-opt" type="button">No</button>
+<button class="q-opt" type="button" data-correct="true">Sì, a Montoro nel 2024</button>
+<button class="q-opt" type="button">Sì, a Solofra nel 2020</button>
+</div>
+<div class="q-explain" aria-live="polite">
+<p><strong>Sì, a Montoro nel 2024.</strong> Il 16 dicembre 2024 a Montoro fu vietato l'uso dell'acqua per il consumo umano in tutto il territorio comunale. Il divieto fu revocato pochi giorni dopo.</p>
+</div>
+<a class="quiz-next" href="#qs5">Prossima domanda →</a>
+</div>
+
+<div class="quiz-step" id="qs5">
+<p class="q-depth">Domanda 5 di 5</p>
+<h2 class="q-title">A che punto è la bonifica?</h2>
+<div class="q-opts" role="group" aria-label="Scegli una risposta" data-question="q5">
+<button class="q-opt" type="button">Finita</button>
+<button class="q-opt" type="button">Lavori in corso</button>
+<button class="q-opt" type="button" data-correct="true">Si comincia a progettare</button>
+</div>
+<div class="q-explain" aria-live="polite">
+<p><strong>Si comincia a progettare.</strong> Le indagini sulla falda sono state approvate nel febbraio 2025. Il 18 dicembre 2026 la Regione ha annunciato il passaggio dal monitoraggio alla progettazione. Le strade allo studio sono tre: distruggere il solvente sotto terra, fermarlo con una barriera di pozzi, pompare l'acqua e pulirla.</p>
+
+<div class="semaforo-wrap" aria-label="Stato di avanzamento della bonifica, quattro indicatori">
+<div class="semaforo-row"><span>Mappa digitale dei pozzi</span><span class="sf-status sf-ok">Presentata ai Comuni</span></div>
+<div class="semaforo-row"><span>Confronto tra le soluzioni</span><span class="sf-status sf-amb">Annunciato</span></div>
+<div class="semaforo-row"><span>Progetto di bonifica</span><span class="sf-status sf-no">Non c'è ancora</span></div>
+<div class="semaforo-row"><span>Costi, fondi e date</span><span class="sf-status sf-void">Non indicati nelle fonti</span></div>
+</div>
+</div>
+<a class="quiz-next" href="#oggi">Vai avanti →</a>
+</div>
+
+</div>
+</section>
+
+<!-- E LA MIA ACQUA OGGI + TELEGRAM -->
+<section class="q-block" id="oggi">
+<div class="q-card">
+<p class="q-depth">Oggi</p>
+<h2 class="q-title">E la mia acqua, oggi?</h2>
+<p class="narr-text">Solofra Servizi pubblica le analisi dell'acqua distribuita. Sono qui: <a class="inline" href="https://www.solofraservizi.it/la-tua-acqua/" target="_blank" rel="noopener">solofraservizi.it/la-tua-acqua</a>.</p>
+
+<div class="cta-box">
+<h3>Vuoi sapere quando escono le nuove analisi?</h3>
+<p>Il canale Telegram "Come sta Solofra" pubblica tutti gli aggiornamenti delle analisi dell'acqua e li spiega in poche righe. È gratuito.</p>
+<a class="btn-telegram" href="https://t.me/comestasolofra" target="_blank" rel="noopener">Ricevi gli aggiornamenti su Telegram →</a>
+<p class="cta-small">Le analisi sono di Solofra Servizi. Il canale le rende leggibili, non è un canale ufficiale.</p>
+</div>
+</div>
+</section>
+
+<!-- TRE DOMANDE SENZA RISPOSTA -->
+<section class="q-block" id="domande-aperte">
+<div class="q-card">
+<p class="q-depth">Senza risposta</p>
+<h2 class="q-title">Tre domande ancora senza risposta.</h2>
+<ul class="open-q-list">
+<li>Da dove arriva oggi l'acqua di Solofra?</li>
+<li>I pozzi chiusi potranno tornare in uso, e con quali filtri?</li>
+<li>Quando parte la bonifica, e con quali soldi?</li>
+</ul>
+</div>
+</section>
+
+<!-- FINALE -->
+<section class="q-block" id="finale">
+<div class="q-card final-wrap">
+<p class="final-score" aria-live="polite">Ne sapevi <span class="n" id="finalScoreN">—</span> su 5.</p>
+<p class="final-sub">Mandala a qualcuno che nel 2014 era a Solofra. O a qualcuno che è nato dopo.</p>
+<div class="final-actions">
+<a class="btn-share" id="btnShare" href="https://wa.me/?text=Sabato%2011%20gennaio%202014%20a%20Solofra%20l%27acqua%20non%20si%20poteva%20bere.%20Te%20lo%20ricordi%3F" target="_blank" rel="noopener">Condividi →</a>
+</div>
+<p class="cta-small">Le prossime analisi dell'acqua arrivano su Telegram: <a class="inline" href="https://t.me/comestasolofra" target="_blank" rel="noopener">t.me/comestasolofra</a>.</p>
+</div>
+</section>
+
+<!-- FONTI -->
+<div class="end-wrap">
 <div class="end-block">
 <p class="end-num">Fonti</p>
 <h2 class="end-title">Mappa numeri → fonti</h2>
@@ -457,6 +439,8 @@ Tutti i dati sono pubblici e le fonti sono citate. I numeri sono verificabili da
 (function () {
   "use strict";
 
+  var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------- apertura: scelta sì/no ---------- */
   document.querySelectorAll(".opener-choice button").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -486,8 +470,27 @@ Tutti i dati sono pubblici e le fonti sono citate. I numeri sono verificabili da
         if (b.getAttribute("data-correct") === "true") b.classList.add("reveal-right");
       });
       var card = group.closest(".q-card");
-      var explain = card ? card.querySelector(".q-explain") : null;
+      var explain = (btn.closest(".quiz-step") || card).querySelector(".q-explain");
+      if (!explain) explain = card ? card.querySelector(".q-explain") : null;
       if (explain) explain.classList.remove("q-explain--collapsed");
+    });
+  });
+
+  /* ---------- quiz a step: ne mostra una alla volta, se c'è JS ---------- */
+  var quizSteps = Array.prototype.slice.call(document.querySelectorAll(".quiz-step"));
+  if (quizSteps.length > 1) {
+    quizSteps.slice(1).forEach(function (step) { step.classList.add("quiz-step--hidden"); });
+  }
+  document.querySelectorAll(".quiz-next").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var targetId = (link.getAttribute("href") || "").replace("#", "");
+      var target = targetId ? document.getElementById(targetId) : null;
+      if (!target || !target.classList.contains("quiz-step")) return; /* fuori dal quiz: lascia il link normale */
+      e.preventDefault();
+      var current = link.closest(".quiz-step");
+      if (current) current.classList.add("quiz-step--hidden");
+      target.classList.remove("quiz-step--hidden");
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
     });
   });
 
@@ -527,24 +530,6 @@ Tutti i dati sono pubblici e le fonti sono citate. I numeri sono verificabili da
     });
   }
   if (meterFill) renderPool();
-
-  /* ---------- sfondo e indicatore di profondità, secondo la sezione visibile ---------- */
-  var depthBg = document.getElementById("depthBg");
-  var depthVal = document.getElementById("depthGaugeVal");
-  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-depth]"));
-  if (sections.length && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        var depth = el.getAttribute("data-depth");
-        var scene = el.getAttribute("data-scene");
-        if (depthVal) depthVal.textContent = depth + " m";
-        if (depthBg && scene) depthBg.setAttribute("data-scene", scene);
-      });
-    }, { threshold: 0.55 });
-    sections.forEach(function (el) { io.observe(el); });
-  }
 
   /* ---------- punteggio finale e condivisione ---------- */
   var finalScoreN = document.getElementById("finalScoreN");
