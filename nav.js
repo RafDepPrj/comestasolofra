@@ -50,7 +50,7 @@
       desc: 'Tre proposte, lo stesso territorio, lo stesso anno: Plastic Hub, Polo Ambientale Distrettuale e depuratore. Cosa è confermato, cosa è lettura, cosa resta senza risposta.' },
     { file: 'falda.html',         label: 'La falda',
       cat: 'Ambiente',
-      desc: 'Sabato 11 gennaio 2014: a Solofra l\'acqua non si poteva bere. Un pozzo da scendere e risalire per capire com\'è cominciata, e a che punto siamo oggi.' },
+      desc: 'Sabato 11 gennaio 2014: a Solofra l\'acqua non si poteva bere. La cronologia di cosa è successo, e a che punto siamo oggi.' },
     { file: 'altrove.html',       label: 'Altrove',
       cat: 'Ispirazione',
       desc: 'Posti lontani da Solofra che hanno scelto una direzione e ci hanno lavorato: casi documentati, non ricette.' },
